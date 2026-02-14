@@ -1,4 +1,4 @@
-from configs.database import SessionLocal
+from server.configs.database import SessionLocal
 
 def get_db():
     db = SessionLocal()

@@ -21,7 +21,7 @@ create table PERSONA(
     apeMaterno varchar(30) not null,
     sexo boolean not null,
     f_nacimiento date not null,
-    numDocumento varchar(20) not null,
+    numDocumento varchar(20) not null unique,
     direccion varchar(255) not null,
     idUsuario int not null,
     idDocumento int not null,
@@ -106,7 +106,7 @@ create table SALA(
     idSala serial primary key,
     numSala int not null,
     clave_acceso int not null unique,
-    disponibilidad boolean not null,
+    disponibilidad int not null,
     vig_sala boolean not null
 );
 
@@ -149,9 +149,9 @@ create table COMPETENCIA(
     idCompetencia serial primary key,
     f_registro date not null,
     h_inicio time not null,
-    numParticipante int not null,
-    puntuajeMax int not null,
+    numParticipante int null,
+    puntuajeMax int null,
     participanteGanador varchar(100) not null,
-    idFormularioSala int not null,
+    idFormularioSala int null,
     constraint fk_competencia_formulario_sala foreign key (idFormularioSala) references FORMULARIO_SALA(idFormularioSala)
 );
