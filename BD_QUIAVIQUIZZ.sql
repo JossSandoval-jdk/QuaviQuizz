@@ -136,7 +136,7 @@ create table PARTICIPACION(
 create table DETALLE_RESPUESTA(
     idDetalleRepuesta serial primary key,
     puntuajeObtenido int not null,
-    tiempoLogrado time not null,
+    tiempoElegido time not null,
     esCorrecta boolean not null,
     idParticipacion int not null,
     idRespuesta int not null,
